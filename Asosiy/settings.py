@@ -12,9 +12,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-xc3fs6+g8lyzv!5)fv==yz1kj6&8!crfm!+9#&6-%_hgx-gq3u'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
-ALLOWED_HOSTS = []
+
+ALLOWED_HOSTS = [
+    'uzmovicom-production.up.railway.app',
+]
+
+CSRF_TRUSTED_ORIGINS = [
+    'https://uzmovicom-production.up.railway.app',
+]
+
 
 
 # Application definition
