@@ -1,0 +1,1955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/swiper@14.0.1/swiper-element-bundle.min.js"></script>
+
+    <style>
+        body {
+            background: #090b12;
+            color: white;
+        }
+
+        .nav-menu-wrap {
+            position: relative;
+        }
+
+        .nav-menu-panel {
+            display: none;
+            position: absolute;
+            top: 78px;
+            left: 0;
+            z-index: 50;
+            width: 430px;
+            max-height: 420px;
+            overflow-y: auto;
+            padding: 16px 24px 18px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 12px;
+            background: #0d141d;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, .45);
+        }
+
+        .nav-menu-panel.is-open {
+            display: block;
+        }
+
+        .nav-menu-panel h2 {
+            margin: 0 0 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .nav-menu-panel a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            color: #e5e7eb;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .nav-menu-panel a::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #6f914c;
+            flex-shrink: 0;
+        }
+
+        .nav-menu-panel a:hover {
+            background: #17212b;
+            color: #95c965;
+        }
+
+        #brand-logo {
+            width: 238px;
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        #brand-logo .brand-logo__visual {
+            width: 100%;
+            display: block;
+            position: relative;
+            line-height: 0;
+        }
+
+        #brand-logo #rasm {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        #brand-logo .brand-logo__mark-effect {
+            width: 16.5%;
+            aspect-ratio: 1;
+            position: absolute;
+            top: 55.3%;
+            left: 47.73%;
+            z-index: 1;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            animation: uzmovi-logo-energy-visibility 8s ease-in-out infinite;
+        }
+
+        #brand-logo .brand-logo__mark-effect::before,
+        #brand-logo .brand-logo__mark-effect::after {
+            position: absolute;
+            content: "";
+            pointer-events: none;
+        }
+
+        #brand-logo .brand-logo__mark-effect::before {
+            inset: -8%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 18deg,
+                transparent 0 17%,
+                rgba(31, 132, 230, .2) 28%,
+                rgba(48, 175, 255, .9) 40%,
+                rgba(170, 240, 255, .98) 47%,
+                rgba(33, 142, 236, .62) 56%,
+                transparent 69% 100%
+            );
+            filter: drop-shadow(0 0 3px rgba(50, 174, 255, .82));
+            transform: rotate(0deg) scale(.95);
+            -webkit-mask: radial-gradient(circle, transparent 0 48%, #000 54% 69%, transparent 76%);
+            mask: radial-gradient(circle, transparent 0 48%, #000 54% 69%, transparent 76%);
+            animation: uzmovi-logo-energy-spin 8s linear infinite;
+        }
+
+        #brand-logo .brand-logo__mark-effect::after {
+            inset: 17% 20% 17% 21%;
+            opacity: .72;
+            background: linear-gradient(112deg, transparent 16%, rgba(117, 221, 255, .92) 48%, transparent 66%);
+            filter: drop-shadow(0 0 2px rgba(45, 167, 246, .6));
+            clip-path: polygon(16% 7%, 89% 50%, 16% 93%);
+            transform: translateX(-34%);
+            animation: uzmovi-logo-play-shine 8s ease-in-out infinite;
+        }
+
+        #brand-logo .brand-logo__holiday-hat {
+            width: 15%;
+            aspect-ratio: 1.64;
+            position: absolute;
+            z-index: 2;
+            top: 26%;
+            left: 46%;
+            transform: translate(-50%, -82%) rotate(-12deg);
+            transform-origin: 50% 82%;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .45));
+            pointer-events: none;
+        }
+
+        #brand-logo .brand-logo__holiday-hat::before,
+        #brand-logo .brand-logo__holiday-hat::after,
+        #brand-logo .brand-logo__holiday-hat > span {
+            position: absolute;
+            content: "";
+        }
+
+        #brand-logo .brand-logo__holiday-hat::before {
+            inset: 0 0 10%;
+            background: linear-gradient(145deg, #f16c59 12%, #cf3d39 48%, #9f2631 92%);
+            clip-path: polygon(5% 67%, 13% 49%, 25% 31%, 40% 16%, 55% 6%, 66% 5%, 76% 13%, 83% 27%, 87% 48%, 93% 76%, 96% 100%, 24% 100%, 28% 76%, 37% 53%, 23% 58%, 13% 76%);
+        }
+
+        #brand-logo .brand-logo__holiday-hat::after {
+            inset: 75% 2% 3% 22%;
+            border-radius: 999px;
+            background: linear-gradient(#fff7e9, #e2d9d0);
+        }
+
+        #brand-logo .brand-logo__holiday-hat > span {
+            width: 22%;
+            aspect-ratio: 1;
+            top: 51%;
+            left: 0;
+            border-radius: 50%;
+            background: radial-gradient(circle at 38% 34%, #fffaf2 20%, #e7dacb 85%);
+        }
+
+        @keyframes uzmovi-logo-energy-visibility {
+            0%, 27%, 76%, 100% { opacity: 0; }
+            34% { opacity: .62; }
+            44%, 57% { opacity: .96; }
+            68% { opacity: .48; }
+        }
+
+        @keyframes uzmovi-logo-energy-spin {
+            0%, 27% { transform: rotate(-38deg) scale(.94); }
+            44% { transform: rotate(108deg) scale(1.03); }
+            60% { transform: rotate(254deg) scale(1); }
+            76%, 100% { transform: rotate(322deg) scale(.95); }
+        }
+
+        @keyframes uzmovi-logo-play-shine {
+            0%, 29% { opacity: 0; transform: translateX(-38%); }
+            40% { opacity: .42; }
+            51% { opacity: .78; transform: translateX(10%); }
+            67% { opacity: .26; transform: translateX(45%); }
+            76%, 100% { opacity: 0; transform: translateX(48%); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #brand-logo .brand-logo__mark-effect,
+            #brand-logo .brand-logo__mark-effect::before,
+            #brand-logo .brand-logo__mark-effect::after {
+                opacity: 0 !important;
+                animation: none !important;
+            }
+        }
+
+        swiper-slide.story-slide {
+            width: 80px;
+            height: 90px;
+            background: transparent;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 640px) {
+
+            #brand-logo {
+                width: 165px;
+            }
+
+            #div {
+                display: none;
+            }
+
+            #nav {
+                height: 60px;
+                width: 100%;
+                padding: 8px;
+            }
+
+            #bars {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            #yangi {
+                width: 340px;
+                font-size: 9px;
+            }
+
+            #yangi-2 {
+                width: 220px;
+            }
+
+            #yangi-3 {
+                width: 53px;
+                height: 26px;
+                font-size: 10px;
+            }
+
+            #yangi-4 {
+                font-size: 10px;
+            }
+
+            /* STORY SWIPER */
+            #swiper {
+                width: 100%;
+                max-width: 100%;
+                height: 100px;
+                gap: 5px;
+                margin-left: 0;
+                overflow: hidden;
+            }
+
+            swiper-container.story-swiper {
+                width: 100%;
+                height: 100px;
+            }
+
+            swiper-slide.story-slide {
+                width: 80px;
+                height: 90px;
+            }
+
+            /* ACCOUNT */
+            #account {
+                display: none;
+            }
+
+            #down {
+                width: 344px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                margin: 0 auto;
+                margin-top: 20px;
+                height: 45px;
+            }
+
+            #down-2 {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 10px;
+            }
+
+            #search {
+                display: block;
+            }
+
+            /* PREMYERA SWIPER */
+            /* PREMYERA SWIPER */
+            .mySwiper {
+                width: 323px !important;
+                height: 325px !important;
+                border-radius: 12px;
+                overflow: hidden;
+                margin: auto;
+            }
+
+            .mySwiper swiper-slide {
+                width: 323px !important;
+                height: 325px !important;
+            }
+
+            .mySwiper swiper-slide img {
+                width: 323px !important;
+                height: 325px !important;
+                object-fit: cover;
+                border-radius: 12px;
+            }
+
+            /* PREMYERA SARLAVHASI */
+            .premyera-title {
+                width: 100% !important;
+                height: 75px !important;
+                gap: 12px !important;
+            }
+
+            .premyera-title h2 {
+                font-size: 22px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="nav" class="w-[100%] h-[80px] bg-[#0c141d] flex items-center justify-between">
+        <div class="flex items-center justify-between w-[1470px] m-auto">
+            <a id="brand-logo" href="/" aria-label="UZMOVi bosh sahifa">
+                <span class="brand-logo__visual">
+                    <img id="rasm"
+                        src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp"
+                        alt="UZMOVi onlayn kinoteatri">
+                    <span class="brand-logo__mark-effect" aria-hidden="true"></span>
+                    <span class="brand-logo__holiday-hat" aria-hidden="true"><span></span></span>
+                </span>
+            </a>
+
+            <div id="div" class="flex gap-[5px] mr-[20px]">
+                <div>
+                    <div class="w-[102px] h-[78px] rounded-[10px] bg-[#34403d] text-white text-center">
+                        <div class="pt-[28px]">
+                            <span class="font-medium text-[14px]">Bosh sahifa</span>
+                            <div class="w-[80px] h-[2px] bg-[#6f914c] m-auto mt-[10px]"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-menu-wrap">
+                    <button type="button" data-nav-toggle="movies-menu"
+                        class="w-[90px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white gap-[5px] rounded-[10px]"
+                        aria-expanded="false" aria-controls="movies-menu">
+                        <span class="font-medium text-[14px]">Kinolar</span>
+                        <i class="fa-solid fa-sort-down mt-[-5px]"></i>
+                    </button>
+                    <div id="movies-menu" class="nav-menu-panel" aria-hidden="true">
+                        <h2>Kinolar</h2>
+                        {% for category in categories %}
+                        <a href="#">{{ category.kino_categoriyasi }}</a>
+                        {% empty %}
+                        <a href="#">Kategoriyalar topilmadi</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div>
+                    <div
+                        class="w-[90px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white gap-[5px] rounded-[10px]">
+                        <span class="font-medium text-[14px]">Seriallar</span>
+                    </div>
+                </div>
+
+                <div class="nav-menu-wrap">
+                    <button type="button" data-nav-toggle="genre-menu"
+                        class="w-[90px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white gap-[5px] rounded-[10px]"
+                        aria-expanded="false" aria-controls="genre-menu">
+                        <span class="font-medium text-[14px]">Janr</span>
+                        <i class="fa-solid fa-sort-down mt-[-5px]"></i>
+                    </button>
+                    <div id="genre-menu" class="nav-menu-panel" aria-hidden="true">
+                        <h2>Janr</h2>
+                        {% for genre in genres %}
+                        <a href="#">{{ genre.janri }}</a>
+                        {% empty %}
+                        <a href="#">Janrlar topilmadi</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="nav-menu-wrap">
+                    <button type="button" data-nav-toggle="year-menu"
+                        class="w-[90px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white gap-[5px] rounded-[10px]"
+                        aria-expanded="false" aria-controls="year-menu">
+                        <span class="font-medium text-[14px]">Yil</span>
+                        <i class="fa-solid fa-sort-down mt-[-5px]"></i>
+                    </button>
+                    <div id="year-menu" class="nav-menu-panel" aria-hidden="true">
+                        <h2>Yil</h2>
+                        {% for year in years %}
+                        <a href="#">{{ year.yil }}</a>
+                        {% empty %}
+                        <a href="#">Yillar topilmadi</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="nav-menu-wrap">
+                    <button type="button" data-nav-toggle="country-menu"
+                        class="w-[100px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white gap-[5px] rounded-[10px]"
+                        aria-expanded="false" aria-controls="country-menu">
+                        <span class="font-medium text-[14px]">Mamlakat</span>
+                        <i class="fa-solid fa-sort-down mt-[-5px]"></i>
+                    </button>
+                    <div id="country-menu" class="nav-menu-panel" aria-hidden="true">
+                        <h2>Mamlakat</h2>
+                        {% for country in countries %}
+                        <a href="#">{{ country.mamlakat }}</a>
+                        {% empty %}
+                        <a href="#">Mamlakatlar topilmadi</a>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div>
+                    <div
+                        class="w-[110px] h-[78px] hover:bg-[#34403d] flex items-center justify-center text-white rounded-[10px]">
+                        <span class="font-medium text-[14px]">Kino yangiliklar</span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="bars"
+                class="w-[40px] h-[40px] border-[1px] border-[#ffffff14] bg-[#1A222A] rounded-[10px] hidden flex items-center justify-center">
+                <i class="fa-solid fa-bars text-[20px]"></i>
+            </div>
+        </div>
+    </div>
+
+    <section id="yangi" class="w-[1440px] h-[45px] flex items-center justify-between m-auto mt-[10px]">
+        <div></div>
+
+        <div id="yangi-2"
+            class="w-[285px] h-[40px] rounded-full border-[1px] border-[#ffffff14] flex items-center justify-between">
+            <div id="yangi-3"
+                class="w-[68px] h-[28px] rounded-full text-[11px] bg-[#6f914c] flex items-center justify-center ml-[5px]">
+                <h1 class="font-medium">Tasodifiy</h1>
+            </div>
+
+            <div id="yangi-4" class="h-[28px] rounded-full text-[11px] flex items-center justify-center ml-[-10px]">
+                <h1 class="font-medium">Yangi</h1>
+            </div>
+
+            <div id="yangi-4"
+                class="h-[28px] rounded-full text-[11px] flex items-center justify-center relative right-[15px]">
+                <h1 class="font-medium"><i class="fa-sharp fa-solid fa-heart"></i> Ko'p layk olganlar</h1>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY SWIPER -->
+    <section id="swiper" class="w-full max-w-[1430px] h-[100px] mx-auto mt-[10px]">
+        <swiper-container id="swiper" class="story-swiper" init="false">
+
+            {% for story in story %}
+            <swiper-slide class="story-slide">
+                <div class="w-[80px] h-[90px] text-center">
+                    <img class="border-[3px] border-[#24282D] w-[68px] h-[68px] rounded-full hover:border-[1px] mx-auto object-cover"
+                        src="{{ story.img.url }}" alt="{{ story.story_nom }}">
+
+                    <h1 class="text-[10px] font-medium mt-[5px]">
+                        {{ story.story_nom }}
+                    </h1>
+                </div>
+            </swiper-slide>
+            {% endfor %}
+
+        </swiper-container>
+    </section>
+
+    <section class="nt-[20px]">
+        <div class="w-[100%] h-[1px] bg-[#ffffff0b]"></div>
+
+        <div id="down" class="hidden">
+            <div id="down-2" class="w-[46px] h-[46px] border-[1px] border-[#ffffff14] bg-[#11161D] hidden">
+                <i class="fa-solid fa-angles-down text-[20px] text-[#727A85]"></i>
+            </div>
+
+            <div
+                class="w-[100px] h-[40px] border-[1px] border-[#ffffff14] bg-[#11161D] flex items-center gap-[5px] p-[5px] rounded-[10px]">
+                <img class="w-[32px] h-[32px]"
+                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAe1BMVEX///8AAAA+Pj78/Pzv7+/09PT5+flycnKtra3ExMSdnZ319fU1NTVRUVFlZWXi4uKlpaXj4+OTk5MSEhJvb2+4uLh7e3u+vr5aWlocHBzc3NzR0dHLy8uFhYWYmJhmZmYrKyskJCRMTExDQ0OMjIx/f385OTkWFhYjIyPGvM0sAAAHkklEQVR4nO2d6XbqOgxGDySMBcoMhQ5AKeX9n/CUcjm3+uyExJZsdy3t38WRE1vWZPXPH0VRFEVRFEVRFEVRFEVRFEVRFEVRFEVRgNZ29drprIfD4brTmS62eWyBWNmMhw2TQ38bWzAW8u6bZXY3RuNf/i2zXtn0/pvkqh1bTGey/tPd+V34fM1ii+pE67XS9K5Mf+FiHdeY34Xf9h23p5oTbDR2z7GFrkG7U3t+F0YPsQWvyraagrHwSw7IujvwJ6+xha/C/ROwjHXyh2O76TXBL4XTij2FcvKB5wQbjfNj7EmU8bgvEf29cxwver3eYjxdvpf83WwTexrF5IVKdNjf0BM924zXhXOcRJL/Lu2zXeBD164+soXNqbp8xUT3YnawijsvW3QTu23wnqZGnVvnd2/FTZa2n42CSFyTrkXQXRUjZWPTv31xeWuzsYg5rfjbvuW3yRlw7b0pZHVnYftp/PgpNTP8xRBxUMepbZmmUEdMVie2hoDDmiOMPJZACAwbpb4yNM6Nk4Cczhh69OAwiGHjpKRPjdfvFHQxLIZ0Qjeo7WdukbP2DsY5MsvpTIYGd89xIENfpWKf4i58cR5pCiONGaX0IAOr6+wxFgy1T8MCx7Xluka5x+Ljgwrl5xbAqThnktEPeO1+MYhHGC2FZbrg/ITGR+yyyOgHOL6+Xg98xDWLjH5QiXwU6RXwMhgk9ATeuf8JBqdrfE8YtqF/pvOB+5X5QtMULj4FQn2M+BuRbhsOW5lmxwcMI3rRolY3h19OY1qOfgofEGLjECenYanYWYxnuqRYTBAaEllxDOkBTfjyqAUalIqdFqYeHU8EkEYm3b1NHqg0PGEHGhRZsozpDs2r8ETHqFUTOzJMXQEeT6BHxoztIlLPYsEy5nPCM+T5hqukZii/D2PPkAZpJHRpbE1Dz0Oe903fWuzzkK6ouik1O9R9ip2foXpvx5G4zahDxqOf3QHfgqPWJ6dDxvYtwNXhiFFD3Dt6gRQtd+ZQC1R5Rffx4chvMoxIS8Hix2kg1ua/pmAbxo+1garx91ehiDp+vBRi3jPv8SDVzSChL5Bc8422gSZNoYSPenPeZg1UDsU+7y9kVCTPj4gFgElUt8Ey9fuI8Alju05XMPfus7BWMFYitW1Y1OYeFsbKHLfaKn6wnsZ9acGCT+C4v9LGmijXcA2u0XRq9o27XG4ezwSHiR3Q/wGK9uSSg2oZFe2J7MILC5Rt5yCcUQidQqXJP4zq1/e6R7V5H4UjY86HsYUap3oLNTfvesUOXwDm1fRzHVdxYt4qSaZ89gbW9zbqGDfGPv46KRJSM1ew5O7CvNp59mC7+pTYGr1g+Q6NWRV1uLDdWkxKj944WgRtHO7ZzlvrHcTYofwC7JdCT2Ux1K39uixPdoAfLPi+sT/aN9VkWvCDcwp1s1ZMu+tGs7OiV7Qfe8W3nfexy6BKaJU1/JgNRi/9brfbf3kbzEr+bpCMR2EjK7uGXg2euio5vKfYTCL2VIp517IOy+RMGQvoqdchhfBoBSauK7UZPVdYFdcONdPElcyNsXOLocbsF8yxjRfs6vKRuC5dmBfrazNOWJ0++5/3FwaxC5+LcOxhZmOdpGW6KrM1a5OeB/xg7d3iQWqfcWMJRJnsB8PRaDQcVPrjWSKZtSu23jQ/hT28dHv0m+S97nF4R/FWbf4iT1amYp7W4+KCkc14XdBb6ptUGinm9v5Q3yyf77mzra21jdKVUxKGar4vku+wqGaDtVfFjc0SaE9n6550/Xx1lGFe6FVG1ze9AsGOdZV9Pi04TyMbOGZvIbf5XWgVGO1Rp2if4MFVP+T2/RhxoVonePaJRPSsxkC0KU5sO2fp58NmVpUTKRFlDeL7W8y2QNY5TpDYctAPOI6v3NLGNkrfL6xf+mLO5J1bhn7jGbkOloQoX9LPcm4ELwAziy9YK5gs8cjQ2saMyPB65aa+cSlC8sDMaHOHHUxzMOg1PdPc5r9hZnrVIQ9+Q59LlPcYfVt34QLihh6QuTNvbIVgZVI5PpnjtpMNwxAPpU+N/w0gFfh7QMM3UBWKoWbkGuMZzksYZYNFTJK7A0se3wWf9Y9neKjUJryC5n0Ihx+fKbv70TqUfZ/f4Nb4EH4eGuHy3TBBkYpficDWu+K3ZvEslM+CoQ0uHSOGMEoI3xt0t7QBDi80RIUPehmy1iksGf9bv1UAO192Y6xDPuwGvFZR0w30jH+z0mpA2FIy5QZeaai7ZfBYyaAU3NINldyDpSO4TFsBNwQB3qxcmQZYbOFqXkDXyFluYCOGq3hpU1dY7r4JPZhCXvugy3Qv9RjonhAyzg45BClzH7ZhyDA7aFOpjQjHktBT7IRZPrS0J2zLCppwk+rpQn3RsPWRdCN+Cj2FrpSw7Y0ghCmjaiYhHlIE9KKX0XJUlc7C3huA/1wnExmmvnbofgDUM5WJLdCMU+i2ohKNUsufEfouskSjVITWqocuUab5UpkDkcaCQzdOpQaVTFyY7vXQFyKoiyjj19DIbOiqT5ryktHk81Pzfyr9H1xOHnc/nn6KUASmKIqiKIqiKIqiKIqiKIqiKIqiKIqiKPL8Bc6bT1yPSGcpAAAAAElFTkSuQmCC"
+                    alt="">
+                {% if user.is_authenticated %}
+                <h1 class="text-[#727A85] font-medium text-[12px]">{{ user.username }}</h1>
+                {% else %}
+                <a href="{% url 'login' %}" class="text-[#727A85] font-medium text-[12px]">Kirish</a>
+                {% endif %}
+            </div>
+        </div>
+
+        <section id="account" class="w-[1470px] h-[45px] flex justify-between m-auto mt-[10px]">
+            <div class="flex items-center gap-[30px]">
+
+                <div
+                    class="w-[226px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-between p-[10px] hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                    {% if user.is_authenticated %}
+                    <i class="fa-solid fa-user w-[32px] h-[32px] flex items-center justify-center rounded-lg bg-[#1C2027]"></i>
+                    <div class="font-medium">
+                        <h1 class="text-[9px] text-[#768290]">Account</h1>
+                        <h2 class="text-[12px] mt-[-3px]">{{ user.username }}</h2>
+                    </div>
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button type="submit" class="text-[10px] text-[#768290] hover:text-white">Chiqish</button>
+                    </form>
+                    {% else %}
+                    <i class="fa-solid fa-user w-[32px] h-[32px] flex items-center justify-center rounded-lg bg-[#1C2027]"></i>
+                    <div class="font-medium flex gap-2 text-[12px]">
+                        <a href="{% url 'login' %}" class="hover:text-[#95C965]">Kirish</a>
+                        <span class="text-[#768290]">/</span>
+                        <a href="{% url 'register' %}" class="hover:text-[#95C965]">Ro'yxatdan o'tish</a>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <div class="flex items-center gap-[10px]">
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa fa-fire text-[#768290]"></i>
+                    </div>
+
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa fa-film text-[#768290]"></i>
+                    </div>
+
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa-regular fa-envelope text-[#768290]"></i>
+                    </div>
+
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa fa-exclamation-circle text-[#768290]"></i>
+                    </div>
+
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa fa-th-large text-[#768290]"></i>
+                    </div>
+
+                    <div
+                        class="w-[40px] h-[40px] border-[1px] border-[#24282D] bg-[#10151B] rounded-[11px] flex items-center justify-center hover:bg-[#34403d] hover:border-[#95C965] transition-all duration-700 ease-in-out">
+                        <i class="fa fa-magic text-[#768290]"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="w-[613px] h-[40px] rounded-b-lg flex items-center">
+                <input
+                    class="w-[613px] h-[40px] border-[1px] border-[#24282D] bg-[#1C2027] p-[15px] italic text-[14px] rounded-[11px]"
+                    type="text" placeholder="Qidirish...">
+                <i class="fa-solid fa-search text-[#95ACCE] relative right-[35px]"></i>
+            </div>
+        </section>
+
+        <section>
+            <div id="search" class="w-[342px] h-[40px] bg-[#1D222A] rounded-[15px] m-auto mt-[30px] hidden">
+                <input class="w-[302px] h-[40px] bg-[#1D222A] italic p-[10px] rounded-[15px] text-[14px]" type="text"
+                    placeholder="Qidirish...">
+                <i class="fa-solid fa-search text-[#99B1D4]"></i>
+            </div>
+        </section>
+
+        <div class="w-[100%] h-[1px] bg-[#ffffff17] mt-[15px]"></div>
+    </section>
+
+    <!-- PREMYERALAR -->
+    <section>
+        <div class="premyera-title flex items-center gap-[20px] w-[1470px] h-[100px] m-auto">
+            <div class="w-[4px] h-[68px] bg-[#8BC34A]"></div>
+            <h2 class="font-bold text-[29px]">Premyeralar</h2>
+        </div>
+
+        <swiper-container class="mySwiper w-full max-w-[1247px] h-[560px] rounded-[20px] mx-auto" pagination="true"
+            pagination-clickable="true" space-between="30" centered-slides="true" autoplay-delay="2500"
+            autoplay-disable-on-interaction="false">
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+            </swiper-slide>
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+            </swiper-slide>
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+            </swiper-slide>
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+            </swiper-slide>
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+            </swiper-slide>
+
+            <swiper-slide class="rounded-[20px]">
+                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+            </swiper-slide>
+
+        </swiper-container>
+    </section>
+
+    <script>
+        customElements.whenDefined('swiper-container').then(() => {
+
+            const storySwiper = document.querySelector('.story-swiper');
+
+            Object.assign(storySwiper, {
+                slidesPerView: 'auto',
+                spaceBetween: 15,
+                freeMode: {
+                    enabled: true,
+                },
+            });
+
+            storySwiper.initialize();
+        });
+    </script>
+    <div>
+
+        <div class="max-w-[1280px] mx-auto px-0 max-[1320px]:mx-5">
+
+            <section class="border-t border-[#222830] pt-9 mt-6">
+
+                <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-6">
+
+                    <!-- LEFT -->
+                    <div>
+                        <p class="text-[#8bc34a] text-[9px] font-extrabold tracking-[1.5px] mb-2">
+                            REAL VAQT REYTINGI
+                        </p>
+
+                        <h1 class="text-[40px] leading-none font-black tracking-[-1.5px] text-white mb-2">
+                            TOP 10
+                        </h1>
+
+                        <p class="text-[#8993a2] text-[11px]">
+                            Bugun, so‘nggi 7 kun va 30 kunda eng ko‘p tomosha qilinganlar.
+                        </p>
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div id="top10-filters" class="flex flex-col items-start md:items-end gap-[5px]">
+
+                        <!-- TIME FILTER -->
+                        <div class="flex items-center bg-[#10151c] border border-[#252c35] rounded-[10px] p-[2px]">
+
+                            <button type="button" data-top-time="daily"
+                                class="top10-filter is-active text-[#8792a3] hover:text-white rounded-[8px] px-3 py-[7px] text-[10px] font-bold"
+                                aria-pressed="true">
+                                Kunlik
+                            </button>
+
+                            <button type="button" data-top-time="weekly"
+                                class="top10-filter text-[#8792a3] hover:text-white px-3 py-[7px] text-[10px] font-bold"
+                                aria-pressed="false">
+                                Haftalik
+                            </button>
+
+                            <button type="button" data-top-time="monthly"
+                                class="top10-filter text-[#8792a3] hover:text-white px-3 py-[7px] text-[10px] font-bold"
+                                aria-pressed="false">
+                                Oylik
+                            </button>
+
+                        </div>
+
+                        <!-- CATEGORY FILTER -->
+                        <div class="flex items-center gap-[2px]">
+
+                            <button type="button" data-top-category="all"
+                                class="top10-filter is-active text-[#8792a3] hover:text-[#8bc34a] rounded-[8px] px-3 py-[6px] text-[10px] font-bold"
+                                aria-pressed="true">
+                                Aralash
+                            </button>
+
+                            <button type="button" data-top-category="kino"
+                                class="top10-filter text-[#8792a3] hover:text-[#8bc34a] px-2 py-[6px] text-[10px] font-bold"
+                                aria-pressed="false">
+                                Kino
+                            </button>
+
+                            <button type="button" data-top-category="serial"
+                                class="top10-filter text-[#8792a3] hover:text-[#8bc34a] px-2 py-[6px] text-[10px] font-bold"
+                                aria-pressed="false">
+                                Serial
+                            </button>
+
+                            <button type="button" data-top-category="multfilm"
+                                class="top10-filter text-[#8792a3] hover:text-[#8bc34a] px-2 py-[6px] text-[10px] font-bold"
+                                aria-pressed="false">
+                                Multfilm
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+       
+    </div>
+
+    <!DOCTYPE html>
+    <html lang="uz">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>TOP Premyeralar</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap"
+            rel="stylesheet">
+
+        <style>
+            * {
+                box-sizing: border-box
+            }
+
+            body {
+                margin: 0;
+                background: #080d13;
+                color: #fff;
+                font-family: Inter, sans-serif;
+            }
+
+            .movies {
+                display: flex;
+                gap: 125px;
+                padding: 38px 30px 20px 153px;
+                overflow-x: auto;
+                scrollbar-width: none;
+            }
+
+            .movies::-webkit-scrollbar {
+                display: none
+            }
+
+            .movie {
+                position: relative;
+                flex: 0 0 202px;
+            }
+
+            .number {
+                position: absolute;
+                left: -95px;
+                top: 65px;
+                z-index: 0;
+                font-size: 260px;
+                line-height: .9;
+                font-weight: 300;
+                color: transparent;
+                -webkit-text-stroke: 1.5px #d1d4d7;
+            }
+
+            .poster {
+                position: relative;
+                width: 202px;
+                height: 302px;
+                overflow: hidden;
+                border-radius: 16px;
+                border: 1px solid #354039;
+                z-index: 2;
+                transition: .3s;
+                background-image: url('reference.png');
+                background-repeat: no-repeat;
+                background-size: 1350px 391px;
+            }
+
+            .poster.one {
+                background-position: -153px -38px
+            }
+
+            .poster.two {
+                background-position: -480px -38px
+            }
+
+            .poster.three {
+                background-position: -808px -38px
+            }
+
+            .poster.four {
+                background-position: -1135px -38px
+            }
+
+            .movie:hover .poster {
+                transform: translateY(-7px);
+                border-color: #9be63a;
+                box-shadow: 0 15px 35px #0009;
+            }
+
+            .movie-info {
+                width: 225px;
+                margin-top: 12px;
+                position: relative;
+                z-index: 3;
+            }
+
+            .movie-info h3 {
+                font-size: 12px;
+                line-height: 1.5;
+                font-weight: 750;
+            }
+
+            .crown {
+                position: absolute;
+                left: -25px;
+                top: -35px;
+                z-index: 5;
+                color: #d5bd70;
+                font-size: 42px;
+                transform: rotate(-15deg);
+            }
+
+            @media(max-width:700px) {
+                .movies {
+                    gap: 90px;
+                    padding-left: 100px
+                }
+
+                .movie {
+                    flex-basis: 202px
+                }
+
+                .number {
+                    font-size: 220px;
+                    left: -75px
+                }
+            }
+
+            .poster.five {
+                background-image: url('5-14-kun.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+
+            .poster.six {
+                background-image: url('hovli.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+
+            .poster.seven {
+                background-image: url('oltin-qollar.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+
+            .poster.multfilm {
+                background-image: url('https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg');
+                background-size: cover;
+                background-position: center;
+            }
+
+            #top10-filters .top10-filter.is-active {
+                background: #8bc34a;
+                color: #000;
+            }
+
+            #top10-empty {
+                padding: 24px;
+                color: #8993a2;
+                font-size: 12px;
+                text-align: center;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        
+<section class="movies">
+
+    <!-- 1-KINO -->
+    <article class="movie" data-top-category="kino"
+        data-rank-daily="1" data-rank-weekly="4" data-rank-monthly="6">
+        <span class="number">1</span>
+        <span class="crown">♕</span>
+
+        <a href="/detail_view/2/" class="block">
+            <div class="poster one">
+                <img src="https://images.uzmovi.net/2026-11-16/64af198141be6dfa2d3a87815af7be6d.png" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Yirtqich yuragi 2026 premyera kino uzbek o'zbek tilida onlayn...</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 2-KINO -->
+    <article class="movie" data-top-category="serial"
+        data-rank-daily="2" data-rank-weekly="2" data-rank-monthly="4">
+        <span class="number">2</span>
+
+        <a href="/detail_view/3/" class="block">
+            <div class="poster two">
+                <img src="https://images.uzmovi.net/ii/1562624644/02adfeb8/27147861.jpg" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Ruxshunos Mentalist uzbek o'zbek tilida barcha...</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 3-KINO -->
+    <article class="movie" data-top-category="kino"
+        data-rank-daily="3" data-rank-weekly="6" data-rank-monthly="1">
+        <span class="number">3</span>
+
+        <a href="/detail_view/4/" class="block">
+            <div class="poster three">
+                <img src="https://images.uzmovi.net/2026-10-03/36b0c0e14b4f7628fd0041c210305c8a.jpg" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Odisseya 2026 premyera uzbek o'zbek tilida onlayn...</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 4-KINO -->
+    <article class="movie" data-top-category="serial"
+        data-rank-daily="4" data-rank-weekly="8" data-rank-monthly="7">
+        <span class="number">4</span>
+
+        <a href="/detail_view/5/" class="block">
+            <div class="poster four">
+                <img src="https://images.uzmovi.net/2026-11-14/81e1d040c8d75565cae998740e3c7d05.png" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Uzuklar hukmdori Qudrat uzuklari 3 mavsum...</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 5-KINO -->
+    <article class="movie" data-top-category="kino"
+        data-rank-daily="5" data-rank-weekly="1" data-rank-monthly="5">
+        <span class="number">5</span>
+
+        <a href="/detail_view/6/" class="block">
+            <div class="poster five">
+                <img src="https://images.uzmovi.net/2026-11-16/d30cba89680667dd1962aeedf84eef33.png" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>5-14 kun 2026 premyera qozoq kino...</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 6-KINO -->
+    <article class="movie" data-top-category="serial"
+        data-rank-daily="6" data-rank-weekly="5" data-rank-monthly="2">
+        <span class="number">6</span>
+
+        <a href="/detail_view/7/" class="block">
+            <div class="poster six">
+                <img src="https://images.uzmovi.net/2026-09-09/0c04f058ac09478714b81529e3340d51.jpg" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Hovli turk serial barcha qismlari Uzbek tilida</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 7-KINO -->
+    <article class="movie" data-top-category="kino"
+        data-rank-daily="7" data-rank-weekly="7" data-rank-monthly="8">
+        <span class="number">7</span>
+
+        <a href="/detail_view/8/" class="block">
+            <div class="poster seven">
+                <img src="https://images.uzmovi.net/ii/1638786666/870d764e/36979469.jpg" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>Oltin qo'llar Uzbek O'zbek tilida Onlayn</h3>
+            </div>
+        </a>
+    </article>
+
+    <!-- 8-MULTFILM -->
+    <article class="movie" data-top-category="multfilm"
+        data-rank-daily="8" data-rank-weekly="3" data-rank-monthly="3">
+        <span class="number">8</span>
+
+        <a href="/detail_view/2/" class="block">
+            <div class="poster multfilm">
+                <img src="https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg" alt="">
+            </div>
+
+            <div class="movie-info">
+                <h3>GOAT: Katta orzular sari 2026 multfilm Uzbek O'zbek tilida</h3>
+            </div>
+        </a>
+    </article>
+
+</section>
+
+<p id="top10-empty" hidden>Bu filtr bo‘yicha TOP 10 kontenti topilmadi.</p>
+
+<script>
+(function () {
+    const root = document.getElementById('top10-filters');
+    const moviesSection = document.querySelector('.movies');
+    if (!root || !moviesSection) return;
+
+    const timeButtons = Array.from(root.querySelectorAll('[data-top-time]'));
+    const categoryButtons = Array.from(root.querySelectorAll('[data-top-category]'));
+    const movies = Array.from(moviesSection.querySelectorAll('.movie'));
+    const emptyMessage = document.getElementById('top10-empty');
+
+    let selectedTime = 'daily';
+    let selectedCategory = 'all';
+
+    function setActive(buttons, selectedButton) {
+        buttons.forEach(function (button) {
+            const active = button === selectedButton;
+            button.classList.toggle('is-active', active);
+            button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+    }
+
+    function applyFilters() {
+        const sortedMovies = movies.slice().sort(function (a, b) {
+            return Number(a.dataset['rank' + selectedTime.charAt(0).toUpperCase() + selectedTime.slice(1)])
+                - Number(b.dataset['rank' + selectedTime.charAt(0).toUpperCase() + selectedTime.slice(1)]);
+        });
+
+        sortedMovies.forEach(function (movie) {
+            moviesSection.appendChild(movie);
+        });
+
+        let visibleIndex = 0;
+        sortedMovies.forEach(function (movie) {
+            const matchesCategory = selectedCategory === 'all'
+                || movie.dataset.topCategory === selectedCategory;
+
+            movie.hidden = !matchesCategory;
+            if (matchesCategory) {
+                visibleIndex += 1;
+                const number = movie.querySelector('.number');
+                if (number) number.textContent = visibleIndex;
+            }
+        });
+
+        if (emptyMessage) emptyMessage.hidden = visibleIndex !== 0;
+    }
+
+    timeButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            selectedTime = button.dataset.topTime;
+            setActive(timeButtons, button);
+            applyFilters();
+        });
+    });
+
+    categoryButtons.forEach(function (button) {
+        button.addEventListener('click', function () {
+            selectedCategory = button.dataset.topCategory;
+            setActive(categoryButtons, button);
+            applyFilters();
+        });
+    });
+
+    applyFilters();
+})();
+</script>
+
+
+        <!-- TARJIMA KINOLAR -->
+        <section class="mt-8 px-8 md:px-10">
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-[3px] h-8 bg-lime-400">
+                </div>
+                <h2 class="text-lg font-extrabold">Tarjima kinolar</h2>
+            </div>
+
+            <div class="relative">
+
+                <button onclick="translationScroll(-1)"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-[#101923] border border-white/20 w-10 h-10 hover:bg-lime-400 hover:text-black">
+                    ❮
+                </button>
+
+                <div id="translationSlider" class="flex gap-6 overflow-x-auto scroll-smooth pb-2"
+                    style="scrollbar-width:none;">
+
+                    <!-- 1-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-20/d83e1c46da681ebff872b612ecafaba4.png"
+                                alt="Soxta ayblov">
+                        </div>
+                        <h3>Soxta ayblov / Egallov 2022 premyera kino uzbek o'zbek...</h3>
+                    </article>
+
+                    <!-- 2-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/96565f4c94417a8a80e3b1cc9a4f7efa.png"
+                                alt="Aka uka">
+                        </div>
+                        <h3>Aka-uka / Ikki bratlar / Ukamning xatosi kino uzbek...</h3>
+                    </article>
+
+                    <!-- 3-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/bdedd760db4a9972ff3da4e65b21cebe.png"
+                                alt="La'natlanganlar oroli">
+                        </div>
+                        <h3>La'natlanganlar oroli 2009 MY5 dublyaj kino uzbek...</h3>
+                    </article>
+
+                    <!-- 4-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png"
+                                alt="Titanik">
+                        </div>
+                        <h3>Titanik: Qon va po'lat serial uzbek o'zbek tilida onlayn...</h3>
+                    </article>
+
+                    <!-- 5-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/7003a4a6a060289eb1afac037cd8d4c7.png" alt="Yuz 100 million talvasasi 2">
+                        </div>
+                        <h3>Yuz 100 million talvasasi 2 hind kino uzbek o'zbek tilida</h3>
+                    </article>
+
+                    <!-- 6-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-18/3bb657912650467d22bd89c37c761bbd.png" alt="Imperatorning ikkinchi nikohi">
+                        </div>
+                        <h3>Imperatorning ikkinchi nikohi yoxud qayta turmush qurgan</h3>
+                    </article>
+
+                    <!-- 7-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-17/94f7d22b1eb5da77b1165c74c8706c3e.png" alt="Dominika">
+                        </div>
+                        <h3>Dominika 2024 premyera kino uzbek o'zbek tilida onlayn</h3>
+                    </article>
+
+                    <!-- 8-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-17/f8da4109c9d85541e122f1c56ef18a9e.png" alt="Boja 3-fasl">
+                        </div>
+                        <h3>Boja / 3-fasl / 3-mavsum premyera qozoq seriali uzbek tilida</h3>
+                    </article>
+
+                </div>
+
+                <button onclick="translationScroll(1)"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-[#101923] border border-white/20 w-10 h-10 hover:bg-lime-400 hover:text-black">
+                    ❯
+                </button>
+
+            </div>
+        </section>
+         <section class="mt-8 px-8 md:px-10">
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-[3px] h-8 bg-lime-400">
+                </div>
+                <h2 class="text-lg font-extrabold">Seriallar</h2>
+            </div>
+
+            <div class="relative">
+
+                <button onclick="translationScroll(-1)"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-[#101923] border border-white/20 w-10 h-10 hover:bg-lime-400 hover:text-black">
+                    ❮
+                </button>
+
+                <div id="translationSlider" class="flex gap-6 overflow-x-auto scroll-smooth pb-2"
+                    style="scrollbar-width:none;">
+
+                    <!-- 1-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png"
+                                alt="Soxta ayblov">
+                        </div>
+                        <h3>Titanik: Qon va po'lat serial uzbek o'zbek tilida onlayn...</h3>
+                    </article>
+
+                    <!-- 2-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-18/3bb657912650467d22bd89c37c761bbd.png"
+                                alt="Aka uka">
+                        </div>
+                        <h3>Imperatorning ikkinchi nikohi yoxud qayta turmush qurgan</h3>
+                    </article>
+
+                    <!-- 3-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/bdedd760db4a9972ff3da4e65b21cebe.png"
+                                alt="La'natlanganlar oroli">
+                        </div>
+                        <h3>La'natlanganlar oroli 2009 MY5 dublyaj kino uzbek...</h3>
+                    </article>
+
+                    <!-- 4-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png"
+                                alt="Titanik">
+                        </div>
+                        <h3>Titanik: Qon va po'lat serial uzbek o'zbek tilida onlayn...</h3>
+                    </article>
+
+                    <!-- 5-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-19/7003a4a6a060289eb1afac037cd8d4c7.png" alt="Yuz 100 million talvasasi 2">
+                        </div>
+                        <h3>Yuz 100 million talvasasi 2 hind kino uzbek o'zbek tilida</h3>
+                    </article>
+
+                    <!-- 6-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-18/3bb657912650467d22bd89c37c761bbd.png" alt="Imperatorning ikkinchi nikohi">
+                        </div>
+                        <h3>Imperatorning ikkinchi nikohi yoxud qayta turmush qurgan</h3>
+                    </article>
+
+                    <!-- 7-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-17/94f7d22b1eb5da77b1165c74c8706c3e.png" alt="Dominika">
+                        </div>
+                        <h3>Dominika 2024 premyera kino uzbek o'zbek tilida onlayn</h3>
+                    </article>
+
+                    <!-- 8-KINO -->
+                    <article class="translation-card">
+                        <div class="translation-poster">
+                            <img src="https://images.uzmovi.net/2026-11-17/f8da4109c9d85541e122f1c56ef18a9e.png" alt="Boja 3-fasl">
+                        </div>
+                        <h3>Boja / 3-fasl / 3-mavsum premyera qozoq seriali uzbek tilida</h3>
+                    </article>
+
+                </div>
+
+                <button onclick="translationScroll(1)"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-[#101923] border border-white/20 w-10 h-10 hover:bg-lime-400 hover:text-black">
+                    ❯
+                </button>
+
+            </div>
+        </section>
+
+        <style>
+            .translation-card {
+                flex: 0 0 calc(25% - 18px);
+                min-width: 190px;
+                max-width: 260px;
+                overflow: hidden;
+                border: 1px solid #26313b;
+                border-radius: 13px;
+                background: #0c131d;
+                transition: .3s;
+            }
+
+            .translation-card:hover {
+                transform: translateY(-5px);
+                border-color: #9ade38;
+            }
+
+            .translation-poster {
+                width: 100%;
+                aspect-ratio: 2 / 3;
+                overflow: hidden;
+                border-radius: 12px;
+            }
+
+            .translation-poster img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: .4s;
+            }
+
+            .translation-card:hover img {
+                transform: scale(1.04);
+            }
+
+            .translation-card h3 {
+                padding: 10px 8px;
+                min-height: 57px;
+                font-size: 11px;
+                font-weight: 700;
+                line-height: 1.5;
+                text-align: center;
+                color: #e2e5e9;
+            }
+
+            @media(max-width:700px) {
+                .translation-card {
+                    flex: 0 0 65%;
+                }
+            }
+        </style>
+
+        <script>
+            function translationScroll(direction) {
+                document.getElementById('translationSlider').scrollBy({
+                    left: direction * 300,
+                    behavior: 'smooth'
+                });
+            }
+        </script>
+
+
+{% load static %}
+
+<section id="mf-showcase" class="w-full bg-[#080b10] text-white py-4 px-3 md:px-6 overflow-hidden">
+    <div class="max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-[0.85fr_1.25fr] gap-5">
+
+        <!-- LEFT: MULTFILMLAR -->
+        <div class="min-w-0">
+
+            <div class="flex items-center border-l-2 border-lime-400 pl-4 mb-4">
+                <h2 class="text-2xl font-black tracking-tight">
+                    Multfilmlar
+                </h2>
+            </div>
+
+            <div class="mf-main-card ml-4 rounded-2xl overflow-hidden border border-lime-400/20 bg-[#101722]">
+
+                <!-- Slider -->
+                <div class="relative h-[230px] sm:h-[300px] overflow-hidden group">
+
+                    <a href="/detail_view/2/" data-mf-link class="absolute inset-0">
+                        <img id="mf-main-image"
+                             src="https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg"
+                             alt="GOAT: Katta orzular sari"
+                             class="w-full h-full object-cover transition duration-700 group-hover:scale-105">
+                    </a>
+
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/10 pointer-events-none"></div>
+
+                    <!-- Previous -->
+                    <button type="button" data-mf-prev
+                        class="absolute left-0 top-1/2 -translate-y-1/2 bg-black/65 hover:bg-lime-500 text-white w-10 h-12 transition">
+                        ❮
+                    </button>
+
+                    <!-- Play -->
+                    <a href="/detail_view/2/" data-mf-link
+                        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full bg-black/60 border-4 border-white/20 hover:border-lime-400 hover:bg-lime-500/80 transition flex items-center justify-center z-10">
+                        <span class="text-3xl text-red-500">▶</span>
+                    </a>
+
+                    <!-- Next -->
+                    <button type="button" data-mf-next
+                        class="absolute right-0 top-1/2 -translate-y-1/2 bg-black/65 hover:bg-lime-500 text-white w-10 h-12 transition">
+                        ❯
+                    </button>
+                </div>
+
+                <!-- Title -->
+                <div class="px-4 py-5 text-center">
+                    <a href="/detail_view/2/" data-mf-link>
+                        <h3 id="mf-main-title" class="font-bold text-sm sm:text-base">
+                            GOAT: Katta orzular sari 2026 multfilm Uzbek O'zbek tilida
+                        </h3>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- RIGHT: KINO YANGILIKLARI -->
+        <div class="min-w-0 rounded-2xl border border-white/10 bg-[#10151e] p-4">
+
+            <!-- Header -->
+            <div class="flex items-center justify-between mb-3">
+                <div>
+                    <p class="text-[9px] font-bold tracking-[2px] text-gray-500">
+                        ⚡ KINO OLAMIDAN
+                    </p>
+                    <h2 class="text-xl font-black">
+                        Kino yangiliklari
+                    </h2>
+                </div>
+
+                <a href="/yangiliklar/1/"
+                   class="text-lime-400 text-xs font-bold hover:text-white transition">
+                    Barchasi ➜
+                </a>
+            </div>
+
+            <!-- Featured news -->
+            <a href="/yangiliklar/1/"
+               class="relative flex min-h-[160px] rounded-2xl overflow-hidden bg-[#080d14] group mb-2">
+
+                <div class="w-[30%] min-w-[155px] z-10 p-4 flex flex-col justify-center bg-gradient-to-r from-[#080d14] to-transparent">
+                    <span class="text-lime-400 text-[9px] font-black mb-2">
+                        PREMYERA
+                    </span>
+                    <h3 class="font-extrabold text-sm leading-5">
+                        Muzlik Davri 6: Qaynoq nuqta multfilmidan yangi rasmiy treyler
+                    </h3>
+                    <span class="text-gray-400 text-[9px] mt-3">
+                        O'qish ↗
+                    </span>
+                </div>
+
+                <img src="https://kinochi.net/uploads/800x450/7445d9e98deef5996e9455530f12d579.jpg"
+                     alt="Kino yangiligi"
+                     class="absolute right-0 top-0 w-[70%] h-full object-cover opacity-80 group-hover:scale-105 transition duration-700">
+
+                <div class="absolute inset-0 bg-gradient-to-r from-[#080d14] via-transparent to-transparent"></div>
+            </a>
+
+
+            <!-- News grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+
+                <!-- News 1 -->
+                <a href="/yangiliklar/1/"
+                   class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-2 hover:bg-lime-400/10 hover:border-lime-400/40 transition group">
+
+                    <img src="https://kinochi.net/uploads/450x450/c6ab5765e23fbe7700affd622013eb5e.jpg"
+                         class="w-12 h-12 rounded-lg object-cover shrink-0"
+                         alt="Yangilik">
+
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[8px] text-lime-400">Gollivud olami</span>
+                        <h4 class="text-[10px] font-bold leading-4 line-clamp-2">
+                            Narniya: sehrgarning jiyani filmining yangi tizeri chiqdi
+                        </h4>
+                    </div>
+
+                    <span class="text-gray-500 group-hover:text-lime-400">›</span>
+                </a>
+
+
+                <!-- News 2 -->
+                <a href="/yangiliklar/2/"
+                   class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-2 hover:bg-lime-400/10 hover:border-lime-400/40 transition group">
+
+                    <img src="https://kinochi.net/uploads/450x450/9f957e4b60f98aec34b9fca5779d554f.jpg"
+                         class="w-12 h-12 rounded-lg object-cover shrink-0"
+                         alt="Yangilik">
+
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[8px] text-lime-400">Gollivud olami</span>
+                        <h4 class="text-[10px] font-bold leading-4 line-clamp-2">
+                            Qirg'izistonda zombi-apokalipsis haqida yangi horror film suratga olindi
+                        </h4>
+                    </div>
+
+                    <span class="text-gray-500 group-hover:text-lime-400">›</span>
+                </a>
+
+
+                <!-- News 3 -->
+                <a href="/yangiliklar/3/"
+                   class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-2 hover:bg-lime-400/10 hover:border-lime-400/40 transition group">
+
+                    <img src="https://kinochi.net/uploads/450x450/5fb3e88ff3f6b4f5ecfe48d6f11a0b14.jpg"
+                         class="w-12 h-12 rounded-lg object-cover shrink-0"
+                         alt="Yangilik">
+
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[8px] text-lime-400">Gollivud olami</span>
+                        <h4 class="text-[10px] font-bold leading-4 line-clamp-2">
+                            Betmenning afsonaviy mototsikli $1,2 million dollarga sotuvga qo'yildi!
+                        </h4>
+                    </div>
+
+                    <span class="text-gray-500 group-hover:text-lime-400">›</span>
+                </a>
+
+
+                <!-- News 4 -->
+                <a href="/yangiliklar/4/"
+                   class="flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.025] p-2 hover:bg-lime-400/10 hover:border-lime-400/40 transition group">
+
+                    <img src="https://kinochi.net/uploads/450x450/df052703b0771daafe984e1f467c75a2.jpg"
+                         class="w-12 h-12 rounded-lg object-cover shrink-0"
+                         alt="Yangilik">
+
+                    <div class="min-w-0 flex-1">
+                        <span class="text-[8px] text-lime-400">Gollivud olami</span>
+                        <h4 class="text-[10px] font-bold leading-4 line-clamp-2">
+                            «Duyuna 3» trilogiyasining eng qisqa filmi bo'ladi
+                        </h4>
+                    </div>
+
+                    <span class="text-gray-500 group-hover:text-lime-400">›</span>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- Faqat shu blokka tegishli CSS -->
+<style>
+    #mf-showcase {
+        position: relative;
+        isolation: isolate;
+    }
+
+    #mf-showcase .mf-main-card {
+        transition: border-color .3s ease, box-shadow .3s ease;
+    }
+
+    #mf-showcase .mf-main-card:hover {
+        border-color: rgba(163, 230, 53, .55);
+        box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
+    }
+
+    #mf-showcase img {
+        display: block;
+    }
+
+    #mf-showcase button,
+    #mf-showcase a {
+        cursor: pointer;
+    }
+</style>
+
+
+<!-- Faqat shu slider uchun JavaScript -->
+<script>
+(function () {
+    const root = document.getElementById('mf-showcase');
+    if (!root) return;
+
+    const slides = [
+        {
+            image: "https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg",
+            title: "GOAT: Katta orzular sari 2026 multfilm Uzbek O'zbek tilida",
+            id: 2
+        },
+        {
+            image: "https://images.uzmovi.net/2026-06-23/072dfda858a55db4b9712e65d1e55c18.jpg",
+            title: "O'yinchoqlar tarixi 5 Uzbek o'zbek tilida premyera multfilm Onlayn ko'rish",
+            id: 3
+        },
+        {
+            image: "https://images.uzmovi.net/2026-08-17/262cf81b783e19d2d672b0fc576ff926.jpg",
+            title: "Minionlar va maxluqlar premyera Uzbek o'zbek tilida onlayn ko'rish",
+            id: 4
+        }
+    ];
+
+    let current = 0;
+
+    const image = root.querySelector('#mf-main-image');
+    const title = root.querySelector('#mf-main-title');
+    const links = root.querySelectorAll('[data-mf-link]');
+
+    function showSlide(index) {
+        current = (index + slides.length) % slides.length;
+
+        image.style.opacity = '0';
+
+        setTimeout(function () {
+            image.src = slides[current].image;
+            title.textContent = slides[current].title;
+            image.alt = slides[current].title;
+
+            const detailUrl = '/detail_view/' + slides[current].id + '/';
+            links.forEach(function (link) {
+                link.href = detailUrl;
+            });
+
+            image.style.opacity = '1';
+        }, 180);
+    }
+
+    root.querySelector('[data-mf-prev]').addEventListener('click', function () {
+        showSlide(current - 1);
+    });
+
+    root.querySelector('[data-mf-next]').addEventListener('click', function () {
+        showSlide(current + 1);
+    });
+})();
+</script>
+
+<script>
+(function () {
+    const toggles = document.querySelectorAll('[data-nav-toggle]');
+
+    function closeMenus() {
+        toggles.forEach(function (toggle) {
+            const menu = document.getElementById(toggle.dataset.navToggle);
+            if (!menu) return;
+            menu.classList.remove('is-open');
+            menu.setAttribute('aria-hidden', 'true');
+            toggle.setAttribute('aria-expanded', 'false');
+        });
+    }
+
+    toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function (event) {
+            event.stopPropagation();
+            const menu = document.getElementById(toggle.dataset.navToggle);
+            if (!menu) return;
+
+            const shouldOpen = !menu.classList.contains('is-open');
+            closeMenus();
+
+            if (shouldOpen) {
+                menu.classList.add('is-open');
+                menu.setAttribute('aria-hidden', 'false');
+                toggle.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    document.addEventListener('click', closeMenus);
+    document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape') closeMenus();
+    });
+})();
+</script>
+
+<div id="mf-social">
+    <div class="mf-social-inner">
+
+        <!-- Telegram -->
+        <a href="https://t.me/username" target="_blank"
+           class="mf-social-item mf-telegram" aria-label="Telegram">
+            <i class="fa-brands fa-telegram"></i>
+        </a>
+
+        <!-- YouTube -->
+        <a href="https://youtube.com/" target="_blank"
+           class="mf-social-item mf-youtube" aria-label="YouTube">
+            <i class="fa-brands fa-youtube"></i>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://tiktok.com/" target="_blank"
+           class="mf-social-item mf-tiktok" aria-label="TikTok">
+            <i class="fa-brands fa-tiktok"></i>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://instagram.com/" target="_blank"
+           class="mf-social-item mf-instagram" aria-label="Instagram">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+
+    </div>
+</div>
+
+<style>
+#mf-social {
+    width: 100%;
+    max-width: 1420px;
+    height: 66px;
+    margin: 15px auto;
+    background: #10151e;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+#mf-social .mf-social-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+#mf-social .mf-social-item {
+    width: 112px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 9px;
+    color: white;
+    background: #1a222e;
+    border: 1px solid rgba(255,255,255,0.07);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all .3s ease;
+    box-sizing: border-box;
+}
+
+#mf-social .mf-social-item i {
+    font-size: 19px;
+    transition: transform .3s ease;
+}
+
+
+
+/* Telefon uchun */
+@media (max-width: 520px) {
+    #mf-social {
+        height: auto;
+        min-height: 66px;
+        padding: 10px 5px;
+    }
+
+    #mf-social .mf-social-inner {
+        gap: 7px;
+        flex-wrap: wrap;
+    }
+
+    #mf-social .mf-social-item {
+        width: 105px;
+    }
+}
+</style>
+
+<section id="collections" class="collections-section">
+    <div class="collections-heading">
+        <div>
+            <p>MAVZULI SARALASH</p>
+            <h2>Kolleksiyalar</h2>
+        </div>
+        <a href="#">Barchasini ko'rish</a>
+    </div>
+
+    <div class="collections-grid">
+        <a href="#" class="collection-card">
+            <div class="collection-posters">
+                <img src="/static/img/image%20copy%202.png" alt="Kosmosdagi sarguzashtlar">
+                <img src="/static/img/image%20copy%203.png" alt="Kosmosdagi sarguzashtlar">
+                <img src="/static/img/image%20copy%204.png" alt="Kosmosdagi sarguzashtlar">
+                <img src="/static/img/image%20copy%205.png" alt="Kosmosdagi sarguzashtlar">
+                <img src="/static/img/image.png" alt="Kosmosdagi sarguzashtlar">
+            </div>
+            <div class="collection-content">
+                <h3>Kosmosdagi sarguzashtlar</h3>
+                <p>Galaktikalar, sayyoralar, astronavtlar va kosmik sirlariga bag'ishlangan saralangan asarlar.</p>
+                <span>42 ta kontent ›</span>
+            </div>
+        </a>
+
+        <a href="#" class="collection-card">
+            <div class="collection-posters">
+                <img src="/static/img/image.png" alt="Sehrgarlar va sehrli olam">
+                <img src="/static/img/image%20copy.png" alt="Sehrgarlar va sehrli olam">
+                <img src="/static/img/image%20copy%202.png" alt="Sehrgarlar va sehrli olam">
+                <img src="/static/img/image%20copy%203.png" alt="Sehrgarlar va sehrli olam">
+                <img src="/static/img/image%20copy%204.png" alt="Sehrgarlar va sehrli olam">
+            </div>
+            <div class="collection-content">
+                <h3>Sehrgarlar va sehrli olam</h3>
+                <p>Sehr, jodugarlik, afsonaviy maktablar va mo'jizaviy olamlar haqidagi saralangan asarlar.</p>
+                <span>48 ta kontent ›</span>
+            </div>
+        </a>
+    </div>
+</section>
+
+<style>
+#collections.collections-section {
+    width: calc(100% - 32px);
+    max-width: 1470px;
+    margin: 35px auto 30px;
+}
+
+#collections .collections-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+#collections .collections-heading p {
+    margin: 0 0 5px;
+    color: #95c965;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+#collections .collections-heading h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+#collections .collections-heading a {
+    color: #cbd5e1;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#collections .collections-heading a:hover {
+    color: #95c965;
+}
+
+#collections .collections-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#collections .collection-card {
+    display: block;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .08);
+    border-radius: 16px;
+    background: #10151e;
+    color: #fff;
+    text-decoration: none;
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+#collections .collection-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(149, 201, 101, .5);
+}
+
+#collections .collection-posters {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    height: 290px;
+}
+
+#collections .collection-posters img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-right: 1px solid rgba(255, 255, 255, .08);
+}
+
+#collections .collection-content {
+    padding: 22px;
+}
+
+#collections .collection-content h3 {
+    margin: 0;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+#collections .collection-content p {
+    margin: 7px 0 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+#collections .collection-content span {
+    display: inline-block;
+    margin-top: 25px;
+    color: #95c965;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+@media (max-width: 640px) {
+    #collections.collections-section {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin-top: 22px;
+    }
+
+    #collections .collections-heading h2 {
+        font-size: 24px;
+    }
+
+    #collections .collections-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    #collections .collection-posters {
+        height: 190px;
+    }
+
+    #collections .collection-content h3 {
+        font-size: 18px;
+    }
+}
+</style>
+
+
+    </body>
+    </html>
+</body>
+
+</html>

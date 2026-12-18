@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinochi - Yangiliklar</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #0e1014;
+            font-family: Georgia, serif;
+        }
+    </style>
+</head>
+
+<body class="text-white">
+
+<!-- NAVBAR -->
+<header class="bg-[#171a20] border-b border-gray-800">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+
+        <a href="/" class="text-3xl font-black text-yellow-400">
+            KINO<span class="text-white">CHI</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-7 text-xs font-bold">
+            <a href="#" class="hover:text-yellow-400">Marvel va DC kino olami</a>
+            <a href="#" class="hover:text-yellow-400">Gollivud olami</a>
+            <a href="#" class="hover:text-yellow-400">Bollivud olami</a>
+            <a href="#" class="hover:text-yellow-400">Treylerlar</a>
+            <a href="#" class="hover:text-yellow-400">Reyting</a>
+            <a href="#" class="hover:text-yellow-400">Yulduzlar hayoti</a>
+            <a href="#" class="hover:text-yellow-400">O'zbek kino</a>
+        </nav>
+
+        <div class="flex gap-4 text-gray-300">
+            <i class="fa-solid fa-sun cursor-pointer"></i>
+            <i class="fa-solid fa-magnifying-glass cursor-pointer"></i>
+        </div>
+
+    </div>
+</header>
+
+
+<!-- MAIN -->
+<main class="max-w-6xl mx-auto px-5 py-7">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+
+        <!-- LEFT CONTENT -->
+        <section class="lg:col-span-2">
+
+            <!-- TITLE -->
+            <div class="border-b border-gray-800 pb-5 mb-5">
+
+                <h1 class="text-2xl font-bold leading-8">
+                    {% if news %}{{ news.title }}{% else %}Narniya: Sehrgarning jiyani filmining yangi tizeri chiqdi{% endif %}
+                </h1>
+
+                <div class="flex gap-5 text-gray-400 text-xs mt-4">
+                    <span>
+                        <i class="fa-solid fa-clock"></i>
+                        2026-11-28 23:47
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-eye"></i>
+                        788
+                    </span>
+                </div>
+
+            </div>
+
+
+            <!-- NEWS IMAGE -->
+            <div>
+                <img
+                    src="{% if news %}{{ news.image }}{% else %}https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200{% endif %}"
+                    class="w-full h-auto object-cover"
+                    alt="{% if news %}{{ news.title }}{% else %}Narniya filmi{% endif %}"
+                >
+
+                <p class="text-xs text-gray-300 mt-4 leading-6">
+                    {% if news %}{{ news.text }}{% else %}Greta Gervig rejissyorligidagi yangi Narniya filmi 2027-yil 12-fevralda kinoteatrlarda namoyish etiladi.{% endif %}
+                </p>
+            </div>
+
+
+            <!-- NEWS TEXT -->
+            <article class="mt-8 leading-8 text-gray-300">
+
+                <h2 class="text-xl text-white font-bold mb-4">
+                    Narniya filmining yangi tizeri taqdim etildi
+                </h2>
+
+                <p class="mb-5">
+                    {% if news %}{{ news.body }}{% else %}Mashhur Narniya olamiga asoslangan yangi film tomoshabinlar orasida katta qiziqish uyg'otmoqda.{% endif %}
+                </p>
+
+                <p class="mb-5">
+                    Yangi filmda sehrli dunyo, qiziqarli qahramonlar
+                    va ajoyib sarguzashtlar namoyish etiladi.
+                </p>
+
+                <p>
+                    Film haqidagi yangi ma'lumotlar va treylerlar
+                    bilan bizning saytimiz orqali tanishib boring.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="space-y-6">
+
+            <!-- SOCIAL MEDIA -->
+            <div class="bg-[#191c23] rounded-xl p-5">
+
+                <h3 class="font-bold mb-5">
+                    Ijtimoiy tarmoqlar
+                </h3>
+
+                <div class="flex justify-center gap-8 text-2xl">
+
+                    <a href="#" class="hover:text-pink-500">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" class="hover:text-blue-400">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <a href="#" class="hover:text-red-500">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" class="hover:text-pink-400">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- MOST READ -->
+            <div>
+
+                <h3 class="font-bold mb-5">
+                    Eng ko'p o'qilgan
+                </h3>
+
+                <div class="bg-[#191c23] rounded-xl p-4 space-y-5">
+
+                    <!-- ITEM 1 -->
+                    <a href="#" class="flex gap-3 items-center group">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100"
+                             class="w-12 h-12 rounded-full object-cover">
+
+                        <div>
+                            <h4 class="text-sm font-bold group-hover:text-yellow-400">
+                                Davom etish yangi jangari
+                                filmlar rasmiy treyleri
+                            </h4>
+                            <p class="text-[10px] text-gray-500 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                                2024-11-13
+                            </p>
+                        </div>
+                    </a>
+
+
+                    <!-- ITEM 2 -->
+                    <a href="#" class="flex gap-3 items-center group">
+                        <img src="https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=100"
+                             class="w-12 h-12 rounded-full object-cover">
+
+                        <div>
+                            <h4 class="text-sm font-bold group-hover:text-yellow-400">
+                                Forsaj 11 filmi haqidagi
+                                yangi ma'lumotlar
+                            </h4>
+                            <p class="text-[10px] text-gray-500 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                                2024-12-07
+                            </p>
+                        </div>
+                    </a>
+
+
+                    <!-- ITEM 3 -->
+                    <a href="#" class="flex gap-3 items-center group">
+                        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=100"
+                             class="w-12 h-12 rounded-full object-cover">
+
+                        <div>
+                            <h4 class="text-sm font-bold group-hover:text-yellow-400">
+                                Fubar filminidan rasmiy treyler
+                            </h4>
+                            <p class="text-[10px] text-gray-500 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                                2023-04-21
+                            </p>
+                        </div>
+                    </a>
+
+
+                    <!-- ITEM 4 -->
+                    <a href="#" class="flex gap-3 items-center group">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=100"
+                             class="w-12 h-12 rounded-full object-cover">
+
+                        <div>
+                            <h4 class="text-sm font-bold group-hover:text-yellow-400">
+                                Venom filmi haqida yangi xabar
+                            </h4>
+                            <p class="text-[10px] text-gray-500 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                                2023-01-31
+                            </p>
+                        </div>
+                    </a>
+
+
+                    <!-- ITEM 5 -->
+                    <a href="#" class="flex gap-3 items-center group">
+                        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=100"
+                             class="w-12 h-12 rounded-full object-cover">
+
+                        <div>
+                            <h4 class="text-sm font-bold group-hover:text-yellow-400">
+                                Disney+ promo roligida Loki
+                                2 mavsum
+                            </h4>
+                            <p class="text-[10px] text-gray-500 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                                2022-12-20
+                            </p>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <!-- EDITOR CHOICE -->
+            <div>
+
+                <h3 class="font-bold mb-5">
+                    Muharrir tanlovi
+                </h3>
+
+                <div class="bg-[#191c23] rounded-xl p-3">
+                    <img
+                        src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"
+                        class="w-full rounded-lg"
+                    >
+
+                    <h4 class="font-bold mt-3">
+                        Eng yaxshi kinolar va yangi treylerlar
+                    </h4>
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<!-- BACK BUTTON -->
+<a href="/"
+   class="fixed bottom-5 right-5 bg-green-500 hover:bg-green-600
+          text-black font-bold text-xs px-5 py-3 rounded-xl shadow-lg">
+    <i class="fa-solid fa-arrow-left"></i>
+    Uzmoviga qaytish
+</a>
+
+
+</body>
+</html>

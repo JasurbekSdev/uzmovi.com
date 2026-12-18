@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="min-h-screen bg-[#080d13] text-white px-4 py-4">
+
+    <div class="max-w-[1400px] mx-auto">
+
+        <div class="border-l-2 border-lime-400 pl-3 mb-4">
+            <h1 class="text-xl md:text-2xl font-black uppercase leading-tight">
+                {{ movies.kino_nomi }} Uzbek o'zbek tilida onlayn ko'rish
+            </h1>
+        </div>
+
+        <div class="bg-[#111923] border border-slate-700 rounded-2xl p-4 md:p-5">
+
+            <div class="grid grid-cols-1 md:grid-cols-[250px_minmax(0,1fr)] gap-5">
+
+                <div class="flex justify-center md:block">
+                    <div class="w-full max-w-[250px]">
+                        {% if movies.kino_rasmi.name|slice:":4" == "http" %}
+                        <img src="{{ movies.kino_rasmi.name }}"
+                            class="w-full aspect-[3/4.5] object-cover rounded-xl border border-slate-600"
+                            alt="{{ movies.kino_nomi }}">
+                        {% else %}
+                        <img src="{{ movies.kino_rasmi.url }}"
+                            class="w-full aspect-[3/4.5] object-cover rounded-xl border border-slate-600"
+                            alt="{{ movies.kino_nomi }}">
+                        {% endif %}
+
+                        <div class="grid grid-cols-3 gap-1 mt-2 text-center">
+                            <div class="bg-slate-800 rounded-lg p-2">
+                                <p class="text-[9px] text-yellow-400">IMDB</p>
+                                <p class="font-bold text-sm">8.2</p>
+                            </div>
+                            <div class="bg-slate-800 rounded-lg p-2">
+                                <p class="text-[9px] text-blue-400">KINOPOISK</p>
+                                <p class="font-bold text-sm">8.1</p>
+                            </div>
+                            <div class="bg-slate-800 rounded-lg p-2">
+                                <p class="text-[9px] text-green-400">UZMOVI</p>
+                                <p class="font-bold text-sm">5.6</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="min-w-0 space-y-2">
+
+                    <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                        <p class="text-[10px] text-lime-400 font-bold">NOMI</p>
+                        <p class="text-xs font-semibold mt-1">
+                        {{ movies.kino_nomi }} Uzbek o'zbek tilida onlayn ko'rish
+                        </p>
+                    </div>
+
+                    <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                        <p class="text-[10px] text-lime-400 font-bold">JANR</p>
+                        <p class="text-xs text-gray-300 mt-1">
+                            {{ movies.janri }}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold">DAVLATI</p>
+                            <p class="text-xs mt-1">{{ movies.mamlakat }}</p>
+                        </div>
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold">YILI</p>
+                            <p class="text-xs mt-1">{{ movies.yil }}</p>
+                        </div>
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold">TILI</p>
+                            <p class="text-xs mt-1">{{ movies.tili|default:"O'zbek tilida" }}</p>
+                        </div>
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold">DAVOMIYLIGI</p>
+                            <p class="text-xs mt-1">{{ movies.davomiyligi|default:"-" }}</p>
+                        </div>
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold">YOSH CHEGARASI</p>
+                            <p class="text-xs mt-2">
+                                <span class="bg-blue-600 rounded-full px-2 py-1">{{ movies.yosh_chegarasi|default:"-" }}</span>
+                            </p>
+                        </div>
+
+                        <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                            <p class="text-[10px] text-lime-400 font-bold mb-2">QISQA VIDEOLAR</p>
+                            <div class="flex gap-2 overflow-x-auto">
+                                {% for qisqa_video in movies.qisqa_videolar.all %}
+                                <a href="{{ qisqa_video.video.url }}" target="_blank"
+                                   class="shrink-0 w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center"
+                                   title="{{ qisqa_video.nomi|default:'Qisqa video' }}">
+                                    ▶
+                                </a>
+                                {% empty %}
+                                <span class="text-xs text-gray-500">Video qo‘shilmagan</span>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="bg-[#17212c] border border-slate-700 rounded-lg p-3">
+                        <p class="text-[10px] text-lime-400 font-bold mb-3">
+                            FILM QAHRAMONLARI
+                        </p>
+
+                        <div class="flex gap-3 overflow-x-auto pb-2">
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-orange-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/539679/bfab4b627fc47c8bfcaa4c2da02d09c921117976de742a0a8936923b3d19095c.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-blue-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/108086/21c20046fd61d521573ff2caaef8d9ea4d4da726e30e85756bf717408c56cdc0.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-pink-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/8518/c5be0ffd89898309468f17e326049fa0a6c41fb1859d2b777e7f01271c057ad6.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-yellow-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/10306/2293492cdb7adba0bf68cddc5fe2e019d3088ae2873145452a7290124cefcfdb.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-red-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/39266/1fc2fd21f992ddb7f6723c338c612e6a35d5f19adaa2fedf212d14b95cfbc3ed.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-green-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/1076483/1a4877918a2de980226b2ebfcc45a05eb05c8cf822a3b6907a2c41f017d3322a.webp"
+                                    alt="">
+                            </div>
+                            <div class="shrink-0 w-10 h-10 rounded-full bg-purple-400">
+                                <img src="https://images.uzmovi.net/people/poiskkino/235285/9b4119bf33b549d49dda0620678650929f3c9edb84b54434c38980c83d7b7d8c.webp"
+                                    alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-5 sm:grid-cols-10 gap-1">
+
+                        <button
+                            class="bg-[#17212c] border border-slate-700 rounded-md py-2 text-yellow-400 hover:bg-yellow-400 hover:text-black transition">
+                            ★
+                            <span class="block text-[9px] text-gray-400">{star}</span>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="mt-4 bg-[#17212c] border border-slate-700 rounded-lg p-4">
+                <p class="text-[10px] text-lime-400 font-bold mb-2">
+                    QISQACHA
+                </p>
+                <p class="text-xs leading-relaxed text-gray-300">
+                    {{ movies.kino_haqida_qisqacha }}
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

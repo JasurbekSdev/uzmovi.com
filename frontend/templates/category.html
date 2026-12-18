@@ -1,0 +1,49 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto py-8">
+
+    <h1 class="text-3xl font-bold text-white mb-6">
+        {{ kategoriya.nomi }}
+    </h1>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        {% for item in maqolalar %}
+
+        <a href="{% url 'news_detail' item.pk %}"
+           class="bg-[#17191f] rounded-xl overflow-hidden border border-white/10 hover:border-lime-400 transition">
+
+            <img src="{{ item.rasmi.url }}"
+                 class="w-full h-52 object-cover"
+                 alt="{{ item.sarlavha }}">
+
+            <div class="p-4">
+
+                <h2 class="text-white font-bold text-lg">
+                    {{ item.sarlavha }}
+                </h2>
+
+                <p class="text-gray-400 text-sm mt-2">
+                    {{ item.qisqacha }}
+                </p>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p class="text-gray-400">
+            Hozircha yangiliklar mavjud emas.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

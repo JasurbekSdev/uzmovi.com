@@ -1,0 +1,65 @@
+
+{% extends 'basee.html' %}
+
+{% block content %}
+
+<div class="mt-6">
+
+    <div class="text-gray-500 mb-6">
+        <a href="/" class="hover:text-purple-600">Bosh sahifa</a>
+        › Mahsulot
+        › {{ product.nomi }}
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+        <div class="bg-gray-100 rounded-lg overflow-hidden">
+
+            <img
+                src="{{ product.rasmi.url }}"
+                alt="{{ product.nomi }}"
+                class="w-full h-full object-contain"
+            >
+
+        </div>
+
+        <div>
+
+            <h1 class="text-xl font-semibold">
+                {{ product.nomi }}
+            </h1>
+
+            {% if product.original %}
+            <p class="text-green-600 mt-4">
+                ✳ ORIGINAL
+            </p>
+            {% endif %}
+            
+        </div>
+
+        <div class="border rounded-lg p-5">
+
+            <h2 class="text-3xl font-bold">
+                {{ product.narxi }} so'm
+            </h2>
+
+            <button class="w-full mt-6 p-3 bg-purple-700 text-white rounded-lg">
+                Savatga qo‘shish
+            </button>
+
+            <button class="w-full mt-3 p-3 bg-gray-100 rounded-lg">
+                Bir bosishda sotib olish
+            </button>
+
+            <div class="mt-6 text-gray-600">
+                <p>✓ Mahsulot mavjud</p>
+                <p class="mt-3">Yetkazib berish</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
