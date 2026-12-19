@@ -345,6 +345,28 @@
                 font-size: 22px !important;
             }
         }
+
+        /* ---- fallback fixes ---- */
+        #swiper { overflow: hidden; }
+        swiper-container.story-swiper { display: block; width: 100%; height: 100px; }
+        .poster { background-color: #151c26; }
+        .poster > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .movie-info, .movie-info h3 { max-width: 100%; }
+        .movie-info h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+        .translation-card h3, .collection-content h3 { overflow-wrap: anywhere; }
+        .translation-card h3 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        #collections .collection-content p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+        #collections .collection-content h3 { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        #collections .collection-posters { background: #151c26; }
+        .mySwiper { background: #151c26; }
+        .mySwiper swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+        @media (max-width: 1500px) {
+            #yangi, #account, .premyera-title, #nav > div { width: calc(100% - 32px) !important; max-width: 1470px; }
+        }
+        @media (max-width: 640px) {
+            #collections .collection-posters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            #collections .collection-posters img:nth-child(n+4) { display: none; }
+        }
     </style>
 </head>
 
@@ -462,6 +484,26 @@
         </div>
     </div>
 
+    <!-- STORY SWIPER -->
+    <section id="swiper" class="w-full max-w-[1430px] h-[100px] mx-auto mt-[10px] mb-[10px]">
+        <swiper-container class="story-swiper" init="false">
+
+            {% for story in story %}
+            <swiper-slide class="story-slide">
+                <div class="w-[80px] h-[90px] text-center">
+                    <img class="border-[3px] border-[#24282D] w-[68px] h-[68px] rounded-full hover:border-[1px] mx-auto object-cover"
+                        src="{{ story.img.url }}" alt="{{ story.story_nom }}">
+
+                    <h1 class="text-[10px] font-medium mt-[5px]">
+                        {{ story.story_nom }}
+                    </h1>
+                </div>
+            </swiper-slide>
+            {% endfor %}
+
+        </swiper-container>
+    </section>
+
     <section id="yangi" class="w-[1440px] h-[45px] flex items-center justify-between m-auto mt-[10px]">
         <div></div>
 
@@ -481,26 +523,6 @@
                 <h1 class="font-medium"><i class="fa-sharp fa-solid fa-heart"></i> Ko'p layk olganlar</h1>
             </div>
         </div>
-    </section>
-
-    <!-- STORY SWIPER -->
-    <section id="swiper" class="w-full max-w-[1430px] h-[100px] mx-auto mt-[10px]">
-        <swiper-container id="swiper" class="story-swiper" init="false">
-
-            {% for story in story %}
-            <swiper-slide class="story-slide">
-                <div class="w-[80px] h-[90px] text-center">
-                    <img class="border-[3px] border-[#24282D] w-[68px] h-[68px] rounded-full hover:border-[1px] mx-auto object-cover"
-                        src="{{ story.img.url }}" alt="{{ story.story_nom }}">
-
-                    <h1 class="text-[10px] font-medium mt-[5px]">
-                        {{ story.story_nom }}
-                    </h1>
-                </div>
-            </swiper-slide>
-            {% endfor %}
-
-        </swiper-container>
     </section>
 
     <section class="nt-[20px]">
@@ -613,27 +635,27 @@
             autoplay-disable-on-interaction="false">
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg" alt="">
             </swiper-slide>
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-10-03/36b0c0e14b4f7628fd0041c210305c8a.jpg" alt="">
             </swiper-slide>
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg" alt="">
             </swiper-slide>
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-10-03/36b0c0e14b4f7628fd0041c210305c8a.jpg" alt="">
             </swiper-slide>
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 5.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-07-01/2d3862e183566dfe256c38322fc7fd08.jpg" alt="">
             </swiper-slide>
 
             <swiper-slide class="rounded-[20px]">
-                <img class="w-full h-full rounded-[20px] object-cover" src="/static/img/image copy 4.png" alt="">
+                <img class="w-full h-full rounded-[20px] object-cover" src="https://images.uzmovi.net/2026-10-03/36b0c0e14b4f7628fd0041c210305c8a.jpg" alt="">
             </swiper-slide>
 
         </swiper-container>
@@ -805,7 +827,7 @@
                 border: 1px solid #354039;
                 z-index: 2;
                 transition: .3s;
-                background-image: url('reference.png');
+                background-color: #151c26;
                 background-repeat: no-repeat;
                 background-size: 1350px 391px;
             }
@@ -872,19 +894,16 @@
             }
 
             .poster.five {
-                background-image: url('5-14-kun.jpg');
                 background-size: cover;
                 background-position: center;
             }
 
             .poster.six {
-                background-image: url('hovli.jpg');
                 background-size: cover;
                 background-position: center;
             }
 
             .poster.seven {
-                background-image: url('oltin-qollar.jpg');
                 background-size: cover;
                 background-position: center;
             }
@@ -1792,11 +1811,11 @@
     <div class="collections-grid">
         <a href="#" class="collection-card">
             <div class="collection-posters">
-                <img src="/static/img/image%20copy%202.png" alt="Kosmosdagi sarguzashtlar">
-                <img src="/static/img/image%20copy%203.png" alt="Kosmosdagi sarguzashtlar">
-                <img src="/static/img/image%20copy%204.png" alt="Kosmosdagi sarguzashtlar">
-                <img src="/static/img/image%20copy%205.png" alt="Kosmosdagi sarguzashtlar">
-                <img src="/static/img/image.png" alt="Kosmosdagi sarguzashtlar">
+                <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png" loading="lazy" alt="Kosmosdagi sarguzashtlar">
+                <img src="https://images.uzmovi.net/2026-11-19/bdedd760db4a9972ff3da4e65b21cebe.png" loading="lazy" alt="Kosmosdagi sarguzashtlar">
+                <img src="https://images.uzmovi.net/2026-11-19/96565f4c94417a8a80e3b1cc9a4f7efa.png" loading="lazy" alt="Kosmosdagi sarguzashtlar">
+                <img src="https://images.uzmovi.net/2026-11-20/d83e1c46da681ebff872b612ecafaba4.png" loading="lazy" alt="Kosmosdagi sarguzashtlar">
+                <img src="https://images.uzmovi.net/2026-11-18/3bb657912650467d22bd89c37c761bbd.png" loading="lazy" alt="Kosmosdagi sarguzashtlar">
             </div>
             <div class="collection-content">
                 <h3>Kosmosdagi sarguzashtlar</h3>
@@ -1807,11 +1826,11 @@
 
         <a href="#" class="collection-card">
             <div class="collection-posters">
-                <img src="/static/img/image.png" alt="Sehrgarlar va sehrli olam">
-                <img src="/static/img/image%20copy.png" alt="Sehrgarlar va sehrli olam">
-                <img src="/static/img/image%20copy%202.png" alt="Sehrgarlar va sehrli olam">
-                <img src="/static/img/image%20copy%203.png" alt="Sehrgarlar va sehrli olam">
-                <img src="/static/img/image%20copy%204.png" alt="Sehrgarlar va sehrli olam">
+                <img src="https://images.uzmovi.net/2026-11-17/94f7d22b1eb5da77b1165c74c8706c3e.png" loading="lazy" alt="Sehrgarlar va sehrli olam">
+                <img src="https://images.uzmovi.net/2026-11-17/f8da4109c9d85541e122f1c56ef18a9e.png" loading="lazy" alt="Sehrgarlar va sehrli olam">
+                <img src="https://images.uzmovi.net/2026-11-19/7003a4a6a060289eb1afac037cd8d4c7.png" loading="lazy" alt="Sehrgarlar va sehrli olam">
+                <img src="https://images.uzmovi.net/2026-11-19/d99790a41a00f5474f7995c39823e5b7.png" loading="lazy" alt="Sehrgarlar va sehrli olam">
+                <img src="https://images.uzmovi.net/2026-11-19/bdedd760db4a9972ff3da4e65b21cebe.png" loading="lazy" alt="Sehrgarlar va sehrli olam">
             </div>
             <div class="collection-content">
                 <h3>Sehrgarlar va sehrli olam</h3>
@@ -1952,4 +1971,4 @@
     </html>
 </body>
 
-</html>
+</html>
