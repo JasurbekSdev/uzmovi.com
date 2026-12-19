@@ -23,10 +23,12 @@ ALLOWED_HOSTS = [
     'localhost',
     '127.0.0.1',
     'uzmovicom-production.up.railway.app',
+    'uzmovi-net.up.railway.app',
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     'https://uzmovicom-production.up.railway.app',
+    'https://uzmovi-net.up.railway.app',
 ]
 
 
