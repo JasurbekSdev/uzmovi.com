@@ -1,161 +1,119 @@
-
 {% load static %}
 
 <nav class="w-full min-h-[80px] bg-[#0c141d]">
-    <div class="max-w-[1470px] mx-auto min-h-[80px] px-3 flex items-center justify-between">
+        <div class="max-w-[1470px] mx-auto min-h-[80px] px-3 flex items-center justify-between">
 
-        <img
-            src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp"
-            class="w-[165px] md:w-[238px]"
-            alt="Uzmovi">
+                    <img
+                                    src="https://uzmovi.net/images/optimized/76c07a6de58d01e3b066-320.webp"
+                                    class="w-[165px] md:w-[238px]"
+                                    alt="Uzmovi">
 
-        <div class="hidden lg:flex items-center gap-1">
+                    <div class="hidden lg:flex items-center gap-1">
 
-            <a href="/" class="w-[102px] h-[78px] rounded-lg bg-[#34403d] flex flex-col items-center justify-center">
-                <span class="text-sm">Bosh sahifa</span>
-                <div class="w-[80px] h-[2px] bg-[#6f914c] mt-2"></div>
-            </a>
+                                    <a href="/" class="w-[102px] h-[78px] rounded-lg bg-[#34403d] flex flex-col items-center justify-center">
+                                                        <span class="text-sm">Bosh sahifa</span>span>
+                                                        <div class="w-[80px] h-[2px] bg-[#6f914c] mt-2"></div>div>
+                                    </a>a>
 
-            <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
-                Kinolar <i class="fa-solid fa-sort-down"></i>
-            </a>
+                                    <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Kinolar <i class="fa-solid fa-sort-down"></i>i>
+                                    </a>a>
 
-            <a href="#" class="w-[90px] h-[78px] flex items-center justify-center hover:bg-[#34403d] rounded-lg text-sm">
-                Seriallar
-            </a>
+                                    <a href="#" class="w-[90px] h-[78px] flex items-center justify-center hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Seriallar
+                                    </a>a>
 
-            <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
-                Janr <i class="fa-solid fa-sort-down"></i>
-            </a>
+                                    <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Janr <i class="fa-solid fa-sort-down"></i>i>
+                                    </a>a>
 
-            <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
-                Yil <i class="fa-solid fa-sort-down"></i>
-            </a>
+                                    <a href="#" class="w-[90px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Yil <i class="fa-solid fa-sort-down"></i>i>
+                                    </a>a>
 
-            <a href="#" class="w-[100px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
-                Mamlakat <i class="fa-solid fa-sort-down"></i>
-            </a>
+                                    <a href="#" class="w-[100px] h-[78px] flex items-center justify-center gap-1 hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Mamlakat <i class="fa-solid fa-sort-down"></i>i>
+                                    </a>a>
 
-            <a href="#" class="w-[110px] h-[78px] flex items-center justify-center hover:bg-[#34403d] rounded-lg text-sm">
-                Kino yangiliklar
-            </a>
-        </div>
+                                    <a href="{% url 'yangiliklar' %}" class="w-[110px] h-[78px] flex items-center justify-center hover:bg-[#34403d] rounded-lg text-sm">
+                                                        Kino yangiliklar
+                                    </a>a>
+                    </div>div>
 
-        <button id="navbar-menu-btn" class="lg:hidden w-10 h-10 bg-[#1A222A] rounded-lg">
-            <i class="fa-solid fa-bars text-xl"></i>
-        </button>
-    </div>
+                    <button id="navbar-menu-btn" class="lg:hidden w-10 h-10 bg-[#1A222A] rounded-lg">
+                                    <i class="fa-solid fa-bars text-xl"></i>i>
+                    </button>button>
+        </div>div>
 
-    <div id="navbar-mobile-menu" class="hidden lg:hidden p-4 bg-[#101820]">
-        <div class="flex flex-col gap-4">
-            <a href="/">Bosh sahifa</a>
-            <a href="#">Kinolar</a>
-            <a href="#">Seriallar</a>
-            <a href="#">Janr</a>
-            <a href="#">Yil</a>
-            <a href="#">Mamlakat</a>
-            <a href="#">Kino yangiliklar</a>
-        </div>
-    </div>
-</nav>
+        <div id="navbar-mobile-menu" class="hidden lg:hidden p-4 bg-[#101820]">
+                    <div class="flex flex-col gap-4">
+                                    <a href="/">Bosh sahifa</a>a>
+                                    <a href="#">Kinolar</a>a>
+                                    <a href="#">Seriallar</a>a>
+                                    <a href="#">Janr</a>a>
+                                    <a href="#">Yil</a>a>
+                                    <a href="#">Mamlakat</a>a>
+                                    <a href="{% url 'yangiliklar' %}">Kino yangiliklar</a>a>
+                    </div>div>
+        </div>div>
+</nav>nav>
 
-<!-- Tasodifiy / Yangi -->
 <section class="max-w-[1440px] mx-auto px-3 mt-3 flex justify-end">
-    <div class="w-[285px] h-[40px] rounded-full border border-[#ffffff14] flex items-center justify-between">
+        <div class="w-[285px] h-[40px] rounded-full border border-[#ffffff14] flex items-center justify-between">
+                    <button class="w-[68px] h-[28px] rounded-full text-[11px] bg-[#6f914c] ml-1">Tasodifiy</button>button>
+                    <button class="text-[11px]">Yangi</button>button>
+                    <button class="text-[11px] mr-3"><i class="fa-solid fa-heart"></i>i> Ko'p layk olganlar</button>button>
+        </div>div>
+</section>section>
 
-        <button class="w-[68px] h-[28px] rounded-full text-[11px] bg-[#6f914c] ml-1">
-            Tasodifiy
-        </button>
-
-        <button class="text-[11px]">Yangi</button>
-
-        <button class="text-[11px] mr-3">
-            <i class="fa-solid fa-heart"></i> Ko'p layk olganlar
-        </button>
-    </div>
-</section>
-
-<!-- STORY -->
 <section class="max-w-[1430px] mx-auto mt-3 px-3">
-    <div class="flex gap-4 overflow-x-auto py-2">
+        <div class="flex gap-4 overflow-x-auto py-2">
+                    {% for story in story %}
+                    <div class="flex-shrink-0 w-[80px] text-center">
+                                    <img src="{{ story.img.url }}" alt="{{ story.story_nom }}" class="w-[68px] h-[68px] rounded-full border-[3px] border-[#24282D] object-cover mx-auto">
+                                                <h2 class="text-[10px] mt-1 font-medium">{{ story.story_nom }}</h2>h2>
+                    </div>div>
+                    {% endfor %}
+        </div>div>
+</section>section>
 
-        {% for story in story %}
-        <div class="flex-shrink-0 w-[80px] text-center">
-            <img
-                src="{{ story.img.url }}"
-                alt="{{ story.story_nom }}"
-                class="w-[68px] h-[68px] rounded-full border-[3px] border-[#24282D] object-cover mx-auto">
-
-            <h2 class="text-[10px] mt-1 font-medium">
-                {{ story.story_nom }}
-            </h2>
-        </div>
-        {% endfor %}
-
-    </div>
-</section>
-
-<!-- ACCOUNT VA QIDIRUV -->
 <section class="max-w-[1470px] mx-auto px-3 mt-4">
+        <div class="border-t border-[#ffffff17] pt-4 flex flex-col md:flex-row justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                                    {% if user.is_authenticated %}
+                                    <div class="flex items-center gap-2 p-2 border border-[#24282D] bg-[#10151B] rounded-xl">
+                                                        <i class="fa-solid fa-user text-gray-400"></i>i>
+                                                        <div><p class="text-[9px] text-gray-400">Account</p>p><p class="text-xs">{{ user.username }}</p>p></div>
+                                                    <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="text-xs text-gray-400 hover:text-white">Chiqish</button>button></form>form>
+                                    </div>
+                                {% else %}
+                                <div class="flex items-center gap-3 p-2 border border-[#24282D] bg-[#10151B] rounded-xl text-xs">
+                                                    <a href="{% url 'login' %}" class="hover:text-[#95C965]">Kirish</a>a>
+                                                    <a href="{% url 'register' %}" class="hover:text-[#95C965]">Ro'yxatdan o'tish</a>a>
+                                </div>
+                                    {% endif %}
 
-    <div class="border-t border-[#ffffff17] pt-4 flex flex-col md:flex-row justify-between gap-4">
+                                    <div class="flex gap-2 text-gray-400">
+                                                        <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl"><i class="fa fa-fire"></i>i></div>
+                                                        <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl"><i class="fa fa-film"></i>i></div>
+                                                        <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl"><i class="fa-regular fa-envelope"></i>i></div>
+                                                        <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl"><i class="fa fa-exclamation-circle"></i>i></div>
+                                    </div>
+                    </div>
 
-        <div class="flex items-center gap-3">
-
-            {% if user.is_authenticated %}
-            <div class="flex items-center gap-2 p-2 border border-[#24282D] bg-[#10151B] rounded-xl">
-                <i class="fa-solid fa-user text-gray-400"></i>
-                <div>
-                    <p class="text-[9px] text-gray-400">Account</p>
-                    <p class="text-xs">{{ user.username }}</p>
-                </div>
-                <form action="{% url 'logout' %}" method="post">
-                    {% csrf_token %}
-                    <button type="submit" class="text-xs text-gray-400 hover:text-white">Chiqish</button>
-                </form>
-            </div>
-            {% else %}
-            <div class="flex items-center gap-3 p-2 border border-[#24282D] bg-[#10151B] rounded-xl text-xs">
-                <a href="{% url 'login' %}" class="hover:text-[#95C965]">Kirish</a>
-                <a href="{% url 'register' %}" class="hover:text-[#95C965]">Ro'yxatdan o'tish</a>
-            </div>
-            {% endif %}
-
-            <div class="flex gap-2 text-gray-400">
-                <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl">
-                    <i class="fa fa-fire"></i>
-                </div>
-
-                <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl">
-                    <i class="fa fa-film"></i>
-                </div>
-
-                <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl">
-                    <i class="fa-regular fa-envelope"></i>
-                </div>
-
-                <div class="w-10 h-10 flex items-center justify-center bg-[#10151B] border border-[#24282D] rounded-xl">
-                    <i class="fa fa-exclamation-circle"></i>
-                </div>
-            </div>
-
+                    <div class="w-full md:w-[400px]">
+                                    <input type="text" placeholder="Qidirish..." class="w-full h-10 rounded-xl border border-[#24282D] bg-[#1C2027] px-4 text-sm">
+                    </div>
         </div>
-
-        <div class="w-full md:w-[400px]">
-            <input
-                type="text"
-                placeholder="Qidirish..."
-                class="w-full h-10 rounded-xl border border-[#24282D] bg-[#1C2027] px-4 text-sm">
-        </div>
-
-    </div>
-
-</section>
+</section>section>
 
 <div class="w-full h-px bg-[#ffffff17] mt-4"></div>
 
 <script>
-    document.getElementById('navbar-menu-btn').addEventListener('click', function () {
-        document.getElementById('navbar-mobile-menu').classList.toggle('hidden');
-    });
+        document.getElementById('navbar-menu-btn').addEventListener('click', function () {
+                    document.getElementById('navbar-mobile-menu').classList.toggle('hidden');
+        });
 </script>
+
+</script>
+                                </div>
